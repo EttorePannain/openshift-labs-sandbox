@@ -1,0 +1,31 @@
+# Variante di sviluppo: è quella che si applica nel proprio Project.
+# Versione dell'API e tipo: file di Kustomize.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# Parte dalla base e vi applica le differenze di questo ambiente.
+resources:
+  - ../../base
+# Sostituzione dell'immagine.
+images:
+  # Il nome logico "catalogo" scritto nella base...
+  - name: catalogo
+    # ...diventa l'immagine nel registry interno del proprio progetto (PROGETTO viene sostituito dalle demo e dal lab)...
+    newName: image-registry.openshift-image-registry.svc:5000/PROGETTO/catalogo
+    # ...fissata per digest: la stessa immagine ovunque.
+    digest: sha256:DIGEST-DA-IMPOSTARE
+# Numero di repliche per questo ambiente.
+replicas:
+  # Deployment a cui si applica.
+  - name: catalogo
+    # Numero di repliche nell'ambiente di sviluppo.
+    count: 3
+# Si modifica la ConfigMap generata dalla base.
+configMapGenerator:
+  # Stessa ConfigMap della base.
+  - name: catalogo-config
+    # merge: unisce questi valori a quelli della base invece di sostituirla.
+    behavior: merge
+    # Chiavi da aggiungere o sostituire.
+    literals:
+      # Messaggio dell'ambiente di sviluppo.
+      - APP_MESSAGE=sviluppo
