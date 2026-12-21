@@ -11,9 +11,9 @@ images:
   # Il nome logico "catalogo" scritto nella base...
   - name: catalogo
     # ...diventa l'immagine nel registry interno del proprio progetto...
-    newName: image-registry.openshift-image-registry.svc:5000/PROGETTO/catalogo
+    newName: image-registry.openshift-image-registry.svc:5000/ettpann-dev/catalogo
     # ...fissata per digest.
-    digest: sha256:DIGEST-DA-IMPOSTARE
+    digest: sha256:0f760a523618726afaa78b8ff2f58f0f8aaee1febdb33183fb189a0c5e5215d0
 # Numero di repliche per questo ambiente.
 replicas:
   # Deployment a cui si applica.
